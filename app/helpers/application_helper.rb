@@ -18,7 +18,6 @@ module ApplicationHelper
 
   def card_rotation(index) = CARD_ROTATIONS[index % CARD_ROTATIONS.size]
   def format_money(amount, currency: "€", precision: 2) = number_to_currency(amount, unit: currency, precision:)
-  def title(name) = name.presence && content_for(:title) { name }
   def section_highlighter(initial: true) = SectionHighlighter.new initial
   def try_variant(att, **) = att.blob.content_type == "image/svg+xml" ? att : att.variant(**)
 

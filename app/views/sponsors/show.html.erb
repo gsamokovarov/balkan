@@ -1,5 +1,6 @@
-<% title @sponsor.name %>
-<%= render "sponsors/ogp", sponsor: @sponsor %>
+<% meta title: @sponsor.name,
+        description: @sponsor.description.presence || "#{@sponsor.name} is sponsoring #{Current.event.name}!",
+        ogp_image: @sponsor.sponsorships.find_by(event: Current.event)&.ogp_image %>
 
 <% hi = section_highlighter %>
 

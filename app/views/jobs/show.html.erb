@@ -1,4 +1,6 @@
-<% title @job_posting.title %>
+<% meta title: @job_posting.title,
+        ogp_title: "#{@job_posting.title} at #{@job_posting.sponsor.name} – #{Current.event.name}",
+        description: @job_posting.description %>
 
 <% hi = section_highlighter %>
 

@@ -43,6 +43,9 @@ Style/NumberedParameters:
 Style/AndOr:
   Enabled: false
 
+Style/ParallelAssignment:
+  Enabled: false
+
 # I think this results in uglier code, depending on the situation.
 #
 # Example:

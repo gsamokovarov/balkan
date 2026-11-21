@@ -1,4 +1,4 @@
-<% title "Speak at #{Current.event.name}" %>
+<% meta title: "Speak at #{Current.event.name}" %>
 
 <%= render "section", title: "Speak at #{Current.event.name}", title_element: "h1", highlight: true do %>
   <%= turbo_frame_tag "proposal" do %>
