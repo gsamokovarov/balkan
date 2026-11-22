@@ -1,10 +1,10 @@
 <% if Current.event.accepts_speaking_applications? %>
-  <% title "Edit your talk" %>
+  <% meta title: "Edit your talk", noindex: true %>
   <%= render "section", title: "Edit your talk", title_element: "h1", highlight: true do %>
     <%= render "proposals/form", proposal: @proposal %>
   <% end %>
 <% else %>
-  <% title "Your talk" %>
+  <% meta title: "Your talk", noindex: true %>
   <%= render "section", title: "Your talk", title_element: "h1", highlight: true do %>
     <%= render "proposals/closed" %>
     <%= render "proposals/form", proposal: @proposal, readonly: true %>

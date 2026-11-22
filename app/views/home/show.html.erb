@@ -1,4 +1,5 @@
-<% title Current.event.subtitle ? render_plain(Current.event.subtitle) : Current.event.name %>
+<% meta title: Current.event.subtitle ? render_plain(Current.event.subtitle) : Current.event.name,
+        ogp_title: strip_tags(Current.event.title).presence || Current.event.name %>
 
 <% hi = section_highlighter %>
 

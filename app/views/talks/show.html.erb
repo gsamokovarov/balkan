@@ -1,5 +1,6 @@
-<% title @talk.name %>
-<%= render "talks/ogp", talk: @talk %>
+<% meta title: @talk.name,
+        description: @talk.description.presence || "#{@talk.speaker_names} will be speaking at #{Current.event.name}!",
+        ogp_image: @talk.ogp_image %>
 
 <%= render "section", title: @talk.name, title_element: "h1", highlight: true do %>
   <% @talk.speakers.each do |speaker| %>

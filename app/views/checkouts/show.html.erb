@@ -1,4 +1,4 @@
-<% title @ticket_type.name %>
+<% meta title: @ticket_type.name %>
 
 <%= render "section", title: "Buy #{@ticket_type.name} tickets", highlight: true do %>
   <%= render "form", ticket_type: @ticket_type %>

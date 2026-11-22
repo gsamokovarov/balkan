@@ -1,5 +1,7 @@
-<% title @blog_post.title %>
-<%= render "blogs/ogp", blog_post: @blog_post %>
+<% meta title: @blog_post.title,
+        description: @blog_post.content,
+        ogp_image: @blog_post.ogp_image,
+        ogp_type: "article" %>
 
 <%= render "section", title: @blog_post.title, title_element: "h1", highlight: true do %>
   <article class="flex w-full max-w-3xl flex-col items-start justify-between">
