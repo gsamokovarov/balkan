@@ -18,10 +18,15 @@ module MarkdownHelper
     }
 
     class PlainTextRenderer < Redcarpet::Render::StripDown
-      def paragraph(text) = "#{text}\n\n"
+      def paragraph(text) = text.blank? ? "" : "#{text}\n\n"
       def header(text, _header_level) = "#{text}\n\n"
       def link(_link, _title, content) = content
+      def image(_link, _title, _alt) = ""
       def list_item(content, _type) = "• #{content}\n"
+      def normal_text(text) = text.gsub(INLINE_IMAGE_PLACEHOLDER, "")
+      def entity(text) = Nokogiri::HTML5.fragment(text).text
+      def raw_html(_html) = ""
+      def block_html(html) = paragraph(Nokogiri::HTML5.fragment(html).text.strip)
     end
 
     class HTMLRenderer < Redcarpet::Render::HTML
@@ -97,7 +102,7 @@ module MarkdownHelper
       content = content.to_s
 
       if images
-        content.gsub!(INLINE_IMAGE_PLACEHOLDER) { "![image #{it[1]}](#{Link.url_for images[it[1].to_i - 1]})" }
+        content = content.gsub(INLINE_IMAGE_PLACEHOLDER) { "![image #{it[1]}](#{Link.url_for images[it[1].to_i - 1]})" }
       end
 
       @html_renderer.render content
@@ -105,9 +110,7 @@ module MarkdownHelper
 
     def render_plain(content)
       @plain_renderer ||= Redcarpet::Markdown.new PlainTextRenderer
-
-      sanitizer = Rails::HTML::FullSanitizer.new
-      sanitizer.sanitize @plain_renderer.render(content.to_s).strip
+      @plain_renderer.render(content.to_s).strip
     end
 
     def render_pdf(content, document:)
