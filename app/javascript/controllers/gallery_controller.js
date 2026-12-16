@@ -18,8 +18,9 @@ export default class extends Controller {
     clearInterval(this.timer)
   }
 
-  open() {
+  open({ params }) {
     clearInterval(this.timer)
+    if (params.index !== undefined) this.show(params.index)
     this.overlayTarget.showModal()
   }
 
@@ -68,7 +69,7 @@ export default class extends Controller {
   startTimer() {
     clearInterval(this.timer)
 
-    if (this.urlsValue.length > 1 && !this.overlayTarget.open) {
+    if (this.intervalValue > 0 && this.urlsValue.length > 1 && !this.overlayTarget.open) {
       this.timer = setInterval(() => this.next(), this.intervalValue)
     }
   }
@@ -84,7 +85,7 @@ export default class extends Controller {
 
   preloadNeighbors() {
     const length = this.urlsValue.length
-    if (length < 2) return
+    if (length < 2 || !this.hasPreloadTarget) return
 
     this.preloadTargets[0].href = this.urlsValue[(this.index + 1) % length]
     this.preloadTargets[1].href = this.urlsValue[(this.index - 1 + length) % length]

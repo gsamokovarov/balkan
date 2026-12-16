@@ -3,6 +3,7 @@
   ({ name: "Blog", path: blogs_path } if Current.event.blog_posts.published.any?),
   ({ name: "Jobs", path: jobs_path } if Current.event.job_postings.published.any?(&:relevant?)),
   ({ name: "Activities", path: activities_path } if Current.event.event_activity&.relevant?),
+  ({ name: "History", path: history_path } if Event.announced.past.exists?),
   ({ name: "Sponsorship", path: new_sponsor_path } if Current.event.upcoming? && Current.event.sponsorship_packages.any?),
   ({ name: "Tickets", path: checkouts_path(discount_code: params[:discount_code]) } if Current.event.sales_tickets?),
 ].compact %>

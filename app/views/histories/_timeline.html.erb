@@ -1,0 +1,20 @@
+<%# locals: (name:, events:) %>
+
+<section class="timeline space-y-6" data-controller="timeline" data-action="scroll@window->timeline#update resize@window->timeline#update">
+  <h2 class="text-2xl sm:text-3xl font-extrabold"><%= name %></h2>
+
+  <div class="timeline-track" data-timeline-target="track">
+    <div class="timeline-rail" aria-hidden="true">
+      <%= link_to "##{history_anchor events.first}", class: ["timeline-marker", history_theme(events.first)], tabindex: -1,
+            data: { turbo: false, timeline_target: "marker" } do %>
+        <%= render "reel", digits: history_digits(events.first).first(2) %>
+      <% end %>
+    </div>
+
+    <ol>
+      <% events.each_with_index do |event, index| %>
+        <%= render "event", event:, flipped: index.odd? %>
+      <% end %>
+    </ol>
+  </div>
+</section>

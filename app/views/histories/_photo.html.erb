@@ -1,0 +1,13 @@
+<%# locals: (urls:, index:, class:) %>
+
+<% hidden = index == 3 ? urls.size - 4 : 0 %>
+
+<%= tag.button type: "button", class: ["timeline-photo", local_assigns[:class]],
+      aria: { label: "Open photo #{index + 1} of #{urls.size}" },
+      data: { action: "gallery#open", gallery_index_param: index } do %>
+  <%= image_tag urls[index], alt: "", loading: "lazy", class: "absolute inset-0 h-full w-full object-cover" %>
+
+  <% if hidden.positive? %>
+    <span class="absolute inset-0 grid place-items-center bg-black/60 text-2xl font-black text-white sm:text-4xl">+<%= hidden %></span>
+  <% end %>
+<% end %>

@@ -1,0 +1,14 @@
+<%# locals: (speakers:) %>
+
+<% portraits = speakers.select { it.avatar.attached? } %>
+
+<% if portraits.any? %>
+  <ul class="timeline-picture timeline-portraits">
+    <% portraits.each do |speaker| %>
+      <li class="relative aspect-square overflow-hidden border-2 border-brand-line bg-brand-card">
+        <%= image_tag try_variant(speaker.avatar, resize_to_limit: [1000, 1000]), alt: speaker.name, title: speaker.name, loading: "lazy",
+              class: "absolute inset-0 h-full w-full object-cover" %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
