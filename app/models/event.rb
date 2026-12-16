@@ -30,6 +30,7 @@ class Event < ApplicationRecord
   time_as_boolean :announced
 
   def self.announced = where.not(announced_at: nil)
+  def self.past = where(end_date: ...Date.current)
 
   validates :name, presence: true
   validates :start_date, presence: true

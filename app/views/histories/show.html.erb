@@ -1,0 +1,19 @@
+<% meta title: "History" %>
+
+<% hi = section_highlighter %>
+
+<%= render "section", title: "History", title_element: "h1", highlight: hi do %>
+  <%= render "prose" do %>
+    <p>
+      We’re <%= link_to "Neuvents", neuvents_url, class: "link-primary" %> and we've been running IT events in Bulgaria since 2016.
+    </p>
+  <% end %>
+<% end %>
+
+<% if @events.any? %>
+  <% history_by_name(@events).each do |name, events| %>
+    <%= render "section", highlight: !hi do %>
+      <%= render "timeline", name:, events: %>
+    <% end %>
+  <% end %>
+<% end %>

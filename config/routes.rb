@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   resources :blogs, only: [:index, :show]
   resources :jobs, only: [:index, :show, :update]
   resources :activities, only: [:index]
+  resource :history, only: [:show]
   resource :thanks, only: [:show]
   resource :slides, only: [:show]
   resources :proposals, only: [:new, :create, :show, :update]

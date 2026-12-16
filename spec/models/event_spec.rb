@@ -24,4 +24,13 @@ RSpec.case "Event" do
 
     assert_eq event.speakers.to_a, [confirmed]
   end
+
+  test "past events have ended before today" do
+    ended = create :event, :balkan2024
+    create :event, :balkan2025
+
+    travel_to Date.new(2025, 4, 25) do
+      assert_eq Event.past.to_a, [ended]
+    end
+  end
 end
