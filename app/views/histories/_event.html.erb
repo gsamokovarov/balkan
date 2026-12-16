@@ -2,17 +2,24 @@
 
 <% urls = history_photos(event).map { url_for try_variant(it, resize_to_limit: [1400, 1400]) } %>
 
-<li id="<%= history_anchor event %>" class="<%= class_names "timeline-stop", history_theme(event), "timeline-stop-flipped": flipped %>">
-  <%= link_to "##{history_anchor event}", class: "timeline-year", aria: { label: event.name },
-        data: { turbo: false, timeline_target: "year", theme: history_theme(event) } do %>
-    <%= render "reel", digits: history_digits(event).last(2) %>
-  <% end %>
+<li class="group contents <%= history_theme event %>">
+  <div class="relative col-start-2 before:absolute before:top-1/2 before:right-full before:h-1 before:w-[calc(var(--reel)/2+2px)] before:-translate-y-1/2 before:bg-brand-line">
+    <%= link_to "##{history_anchor event}", id: history_anchor(event), aria: { label: event.name },
+          class: "relative z-20 block w-fit scroll-mt-4 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-line",
+          data: { turbo: false, timeline_target: "year", theme: history_theme(event) } do %>
+      <%= render "reel", digits: history_digits(event).last(2) %>
+    <% end %>
+  </div>
 
-  <%= tag.div class: "timeline-content", data: ({
+  <%= tag.div class: "col-start-2 mt-6 mb-20 grid grid-cols-12 pl-4 group-last:mb-0 lg:mt-8 lg:mb-32 lg:pl-10", data: ({
         controller: "gallery", gallery_urls_value: urls, gallery_interval_value: 0,
         action: "touchstart->gallery#swipeStart touchend->gallery#swipeEnd"
       } if urls.any?) do %>
-    <div class="timeline-card">
+    <%= tag.div class: [
+          "relative z-10 col-span-full row-start-2 -mt-6 space-y-4 self-start border-2 border-brand-line bg-brand-card p-3 shadow-brutal-md",
+          "sm:p-6 lg:col-span-5 lg:row-start-1 lg:mx-0 lg:mt-8 lg:mb-24",
+          flipped ? "ml-2 sm:ml-16 lg:col-start-1" : "mr-2 sm:mr-16 lg:col-start-8",
+        ] do %>
       <h3 class="text-lg leading-tight font-extrabold sm:text-2xl sm:text-balance">
         <span class="sr-only"><%= event.name %>,</span>
         <%= render_plain event.subtitle %>
@@ -23,26 +30,12 @@
       <% if event.host.present? %>
         <%= link_to "Visit the website", "https://#{event.host}", class: "btn-primary max-sm:px-4", target: "_blank", rel: "noopener" %>
       <% end %>
-    </div>
+    <% end %>
 
     <% if urls.any? %>
-      <div class="timeline-picture">
-        <%= render "photo", urls:, index: 0, class: "aspect-3/2" %>
-      </div>
-
-      <% if urls.many? %>
-        <div class="timeline-prints">
-          <% urls[1..3].each.with_index(1) do |_, index| %>
-            <div class="timeline-print">
-              <%= render "photo", urls:, index:, class: "aspect-square" %>
-            </div>
-          <% end %>
-        </div>
-      <% end %>
-
-      <%= render "lightbox", urls: %>
+      <%= render "photos", urls:, flipped: %>
     <% else %>
-      <%= render "speakers", speakers: history_speakers(event) %>
+      <%= render "speakers", speakers: history_speakers(event), flipped: %>
     <% end %>
   <% end %>
 </li>

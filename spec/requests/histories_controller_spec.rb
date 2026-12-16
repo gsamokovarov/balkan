@@ -12,7 +12,7 @@ RSpec.case HistoriesController, type: :request do
       get history_path
     end
 
-    timelines = response.parsed_body.css(".timeline").to_h do |timeline|
+    timelines = response.parsed_body.css("[data-controller=timeline]").to_h do |timeline|
       [timeline.at_css("h2").text, timeline.css("h3 .sr-only").map { it.text.delete(",") }]
     end
 
@@ -33,7 +33,7 @@ RSpec.case HistoriesController, type: :request do
 
     page = response.parsed_body
 
-    assert_eq page.css(".timeline-year").map { it["href"] }, %w[#balkan-ruby-2025 #balkan-ruby-2024]
-    assert_eq page.css(".timeline-stop").map { it["id"] }, %w[balkan-ruby-2025 balkan-ruby-2024]
+    assert_eq page.css("[data-timeline-target=year]").map { it["href"] }, %w[#balkan-ruby-2025 #balkan-ruby-2024]
+    assert_eq page.css("[data-timeline-target=year]").map { it["id"] }, %w[balkan-ruby-2025 balkan-ruby-2024]
   end
 end

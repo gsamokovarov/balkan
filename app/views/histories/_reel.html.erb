@@ -1,6 +1,6 @@
 <%# locals: (digits:) %>
 
-<div class="reel" aria-hidden="true">
+<div class="grid aspect-5/3 w-(--reel) grid-cols-2 content-center border-2 border-brand-line bg-brand-500 text-center text-[length:calc(var(--reel)*0.7)] leading-[0.8] font-black tabular-nums text-white text-shadow-[0.025em_0.025em_var(--brand-line)] shadow-brutal-md select-none transition-colors duration-200 motion-reduce:transition-none" aria-hidden="true">
   <% digits.each do |digit| %>
     <span><%= digit %></span>
   <% end %>
