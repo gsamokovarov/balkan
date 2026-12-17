@@ -1,6 +1,6 @@
 <%# locals: (name:, events:) %>
 
-<section class="@container space-y-6 [--reel:30cqi] sm:[--reel:24cqi] lg:[--reel:18cqi]" data-controller="timeline" data-action="scroll@window->timeline#update resize@window->timeline#update">
+<section class="@container space-y-6 [--reel:30cqi] sm:[--reel:24cqi] lg:[--reel:18cqi]" data-controller="timeline" data-action="scroll@window->timeline#update resize@window->timeline#update scrollend@window->timeline#snap">
   <h2 class="text-2xl sm:text-3xl font-extrabold"><%= name %></h2>
 
   <div class="grid grid-cols-[var(--reel)_minmax(0,1fr)]">

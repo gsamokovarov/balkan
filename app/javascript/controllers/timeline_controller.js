@@ -1,5 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Less than the 40px an arrow key scrolls, so the keyboard can leave a year.
+const SNAP_DISTANCE = 36
+
 export default class extends Controller {
   static targets = ["marker", "year"]
 
@@ -18,5 +21,13 @@ export default class extends Controller {
     this.markerTarget.classList.add(current.dataset.theme)
     this.markerTarget.hash = current.hash
     this.current = current
+  }
+
+  snap() {
+    const marker = this.markerTarget.getBoundingClientRect()
+    const offsets = this.yearTargets.map((year) => year.getBoundingClientRect().top - marker.top)
+    const offset = offsets.find((offset) => Math.abs(offset) < SNAP_DISTANCE)
+
+    if (offset) window.scrollBy({ top: offset })
   }
 }
