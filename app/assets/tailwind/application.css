@@ -276,6 +276,41 @@
   animation: seismic-slam 1000ms linear;
 }
 
+@keyframes page-leave {
+  to { opacity: 0; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(0.75rem); }
+}
+
+/* Turbo starts a view transition only between pages with the view-transition meta tag. The admin layout has none. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: page-leave 100ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-enter 220ms ease-out 60ms both;
+  }
+
+  /* Crossfade the header in place. The images inherit the duration, so reset only the name. */
+  ::view-transition-group(header) {
+    animation-name: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+
+  ::view-transition-old(*) {
+    display: none;
+  }
+}
+
 @layer components {
   .btn-primary {
     @apply

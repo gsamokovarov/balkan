@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="h-full [scrollbar-gutter:stable] motion-safe:has-[[data-controller=timeline]]:scroll-smooth theme-<%= (Current.event.id % 6) + 1 %>">
+<html class="h-full [scrollbar-gutter:stable] motion-safe:not-data-turbo-visit-direction:has-[[data-controller=timeline]]:scroll-smooth theme-<%= (Current.event.id % 6) + 1 %>">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -27,12 +27,15 @@
 
     <meta name="turbo-refresh-method" content="morph">
     <meta name="turbo-prefetch" content="false">
+    <meta name="view-transition" content="same-origin">
   </head>
 
   <body class="antialiased h-full bg-brand-base text-brand-content dot-grid has-[dialog[open]]:overflow-hidden">
     <div class="flex flex-col h-full">
-      <%= render "announcement" %>
-      <%= render "header" %>
+      <div class="[view-transition-name:header]">
+        <%= render "announcement" %>
+        <%= render "header" %>
+      </div>
 
       <div class="grow">
         <%= render "container" do %>
