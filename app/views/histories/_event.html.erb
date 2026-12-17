@@ -5,7 +5,7 @@
 <li class="group contents <%= history_theme event %>">
   <div class="relative col-start-2 before:absolute before:top-1/2 before:right-full before:h-1 before:w-[calc(var(--reel)/2+2px)] before:-translate-y-1/2 before:bg-brand-line">
     <%= link_to "##{history_anchor event}", id: history_anchor(event), aria: { label: event.name },
-          class: "relative z-20 block w-fit scroll-mt-4 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand-line",
+          class: "relative z-20 block w-fit scroll-mt-4 outline-hidden",
           data: { turbo: false, timeline_target: "year", theme: history_theme(event) } do %>
       <%= render "reel", digits: history_digits(event).last(2) %>
     <% end %>

@@ -5,7 +5,7 @@
 
   <div class="grid grid-cols-[var(--reel)_minmax(0,1fr)]">
     <div class="relative row-[1/span_var(--rows)] before:absolute before:top-0 before:bottom-[calc(var(--reel)*0.3)] before:left-1/2 before:w-1 before:-translate-x-1/2 before:bg-brand-line" style="--rows: <%= events.size * 2 - 1 %>" aria-hidden="true">
-      <%= link_to "##{history_anchor events.first}", class: ["sticky top-4 z-10 block", history_theme(events.first)], tabindex: -1,
+      <%= link_to "##{history_anchor events.first}", class: ["sticky top-4 z-10 block outline-hidden", history_theme(events.first)], tabindex: -1,
             data: { turbo: false, timeline_target: "marker" } do %>
         <%= render "reel", digits: history_digits(events.first).first(2) %>
       <% end %>
