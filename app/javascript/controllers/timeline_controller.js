@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-const SNAP_DISTANCE = 60
+const SNAP_DISTANCE = 240
 
 export default class extends Controller {
   static targets = ["marker", "year"]
