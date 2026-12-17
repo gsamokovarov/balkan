@@ -5,7 +5,20 @@
 <%= render "section", title: "History", title_element: "h1", highlight: hi do %>
   <%= render "prose" do %>
     <p>
-      We’re <%= link_to "Neuvents", neuvents_url, class: "link-primary" %> and we've been running IT events in Bulgaria since 2016.
+      We're <%= link_to "Neuvents", neuvents_url, class: "link-primary" %> and we've been running IT events in Bulgaria since 2016.
+      That's the year we brought <%= link_to "EuRuKo", "https://2016.euruko.org", class: "link-primary" %> to Sofia,
+      and we had to start a company just to sell the tickets. More than 700 people came, Matz included, and we ordered 200 kilos of
+      banitsa. We ate 150 and left 50 kilos on credit. We started <%= link_to "Ruby Banitsa", banitsa_url, class: "link-primary" %> with them.
+    </p>
+
+    <p>
+      In <%= link_to "2017", "https://2017.partialconf.com", class: "link-primary" %> and <%= link_to "2018", "https://partialconf.com", class: "link-primary" %> we ran <%= link_to "partial :: Conf", "https://neuvents.com/partial-conf/", class: "link-primary" %>,
+      a conference about functional programming for the web, with talks on Clojure, Elixir, F#, Elm and the like.
+    </p>
+
+    <p>
+      We're Rubyists at heart and in 2018, alongside partial, we started Balkan Ruby. In that time, we grew families, moved countries,
+      and survived a pandemic. And, somehow, we still find a way to run Balkan.
     </p>
   <% end %>
 <% end %>
